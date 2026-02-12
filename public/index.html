@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>FreedomNet - Free Tunneling Service No Logs VPN</title>
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2300e5ff'/><text x='50' y='70' font-size='50' text-anchor='middle' fill='%23000' font-weight='bold'>F</text></svg>">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-shield-hal"></i>
+                    <span>FreedomNet</span>
+                </div>
+
+                <div class="nav-links">
+                    <a href="#home" class="active">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#servers">Servers</a>
+                    <a href="#features">Features</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="/dashboard" class="dashboard-link">
+                        <i class="fas fa-user"></i> Dashboard
+                    </a>
+                </div>
+
+                <div class="nav-actions">
+                    <a href="#" class="btn-outline" id="createAccountBtn">
+                        <i class="fas fa-plus-circle"></i> Create Account
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#servers">Servers</a>
+                <a href="#features">Features</a>
+                <a href="#faq">FAQ</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="#" class="btn-mobile-create">Create Account</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text animate-fadeIn">
+                    <div class="hero-badge">
+                        <span class="live-badge">
+                            <i class="fas fa-circle"></i> 18+ SERVERS LIVE
+                        </span>
+                        <span class="no-log-badge">
+                            <i class="fas fa-lock"></i> NO LOGS POLICY
+                        </span>
+                    </div>
+
+                    <h1>
+                        Beyond <span class="gradient-text">Limits</span><br>
+                        Without Spending <span class="dollar">$0</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        <span class="quote-mark">"</span>
+                        No need long description. If You visited this site you know what i mean.
+                        Fast, free, and no logs tunneling service.
+                        <span class="quote-mark">"</span>
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="#" class="btn btn-primary" id="heroCreateBtn">
+                            <i class="fas fa-bolt"></i> Create Free Account Now
+                        </a>
+                        <a href="#services" class="btn btn-text">
+                            View Services <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">18+</span>
+                            <span class="stat-label">Global Servers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">∞</span>
+                            <span class="stat-label">Unlimited BW</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">7</span>
+                            <span class="stat-label">Days Trial</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="liveUsers">1.2k+</span>
+                            <span class="stat-label">Active Users</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual animate-slideIn">
+                    <div class="globe-container">
+                        <i class="fas fa-globe-asia globe-icon"></i>
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring delay-1"></div>
+                        <div class="pulse-ring delay-2"></div>
+                    </div>
+
+                    <div class="server-status-card">
+                        <div class="status-header">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Network Status</span>
+                        </div>
+                        <div class="status-list">
+                            <div class="status-item">
+                                <span>V2Ray</span>
+                                <span class="status-badge online" data-type="v2ray">4/4 Online</span>
+                            </div>
+                            <div class="status-item">
+                                <span>Trojan</span>
+                                <span class="status-badge online" data-type="trojan">5/5 Online</span>
+                            </div>
+                            <div class="status-item">
+                                <span>OpenVPN</span>
+                                <span class="status-badge online" data-type="openvpn">6/6 Online</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-wave">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#0a0c0f" fill-opacity="1"
+                    d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
+                </path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Advertisement Mimic -->
+    <div class="ad-section">
+        <div class="container">
+            <div class="ad-text">— Advertisement —</div>
+        </div>
+    </div>
+
+    <!-- Why Us Section -->
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">WHY CHOOSE US</span>
+                <h2>Why You should use <span class="glow-text">FreedomNet?</span></h2>
+                <p class="section-description">No need description why you must use it, If You visited this site you
+                    know what i mean.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card animate-on-scroll">
+                    <div class="why-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Faster Speed</h3>
+                    <p>FreedomNet provides the best server for you. You'll feel a new experience that you will not find
+                        anywhere else.</p>
+                    <div class="why-stats">
+                        <span><i class="fas fa-bolt"></i> 1 Gbps</span>
+                        <span><i class="fas fa-clock"></i>
+                            < 15ms</span>
+                    </div>
+                </div>
+
+                <div class="why-card animate-on-scroll" data-delay="0.1s">
+                    <div class="why-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Free</h3>
+                    <p>FreedomNet is always free. You not need to spend money to use the services from FreedomNet.</p>
+                    <div class="why-stats">
+                        <span><i class="fas fa-infinity"></i> Unlimited</span>
+                        <span><i class="fas fa-calendar"></i> Lifetime</span>
+                    </div>
+                </div>
+
+                <div class="why-card animate-on-scroll" data-delay="0.2s">
+                    <div class="why-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Secure</h3>
+                    <p>FreedomNet not use any logs to monitor your activity. We can ensure the security of your data is
+                        maintained.</p>
+                    <div class="why-stats">
+                        <span><i class="fas fa-shield"></i> No Logs</span>
+                        <span><i class="fas fa-encryption"></i> AES-256</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advertisement Mimic -->
+    <div class="ad-section">
+        <div class="container">
+            <div class="ad-text">— Advertisement —</div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">OUR SERVICES</span>
+                <h2>Are you ready to join our <span class="glow-text">freedom-net?</span></h2>
+                <p class="section-description">Choose what service you need</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- V2Ray Vless -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-tag popular">🔥 POPULAR</div>
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>V2Ray Vless</h3>
+                    <p class="service-desc">Lightweight proxy method</p>
+
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Multiple protocols</li>
+                        <li><i class="fas fa-check-circle"></i> More flexible in encryption</li>
+                        <li><i class="fas fa-check-circle"></i> Unlimited Bandwidth</li>
+                    </ul>
+
+                    <div class="server-info">
+                        <i class="fas fa-server"></i>
+                        <span>Total 4 Server</span>
+                        <span class="server-locations">SG, JP, US, DE</span>
+                    </div>
+
+                    <button class="btn-service" data-service="v2ray">
+                        Create Account <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Trojan VPN -->
+                <div class="service-card animate-on-scroll" data-delay="0.1s">
+                    <div class="service-tag new">✨ NEW</div>
+                    <div class="service-icon">
+                        <i class="fas fa-shield"></i>
+                    </div>
+                    <h3>Trojan VPN</h3>
+                    <p class="service-desc">New VPN method</p>
+
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Multiple protocols</li>
+                        <li><i class="fas fa-check-circle"></i> More flexible in encryption</li>
+                        <li><i class="fas fa-check-circle"></i> Unlimited Bandwidth</li>
+                    </ul>
+
+                    <div class="server-info">
+                        <i class="fas fa-server"></i>
+                        <span>Total 5 Server</span>
+                        <span class="server-locations">SG, US, JP, DE, FR</span>
+                    </div>
+
+                    <button class="btn-service" data-service="trojan">
+                        Create Account <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- OpenVPN -->
+                <div class="service-card animate-on-scroll" data-delay="0.2s">
+                    <div class="service-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>OpenVPN</h3>
+                    <p class="service-desc">Cross platform support</p>
+
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Highest performance</li>
+                        <li><i class="fas fa-check-circle"></i> 256-bit Encryption</li>
+                        <li><i class="fas fa-check-circle"></i> Unlimited Bandwidth</li>
+                    </ul>
+
+                    <div class="server-info">
+                        <i class="fas fa-server"></i>
+                        <span>Total 6 Server</span>
+                        <span class="server-locations">SG, US, JP, DE, NL, CA</span>
+                    </div>
+
+                    <button class="btn-service" data-service="openvpn">
+                        Create Account <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- PPTP/L2TP/SSTP -->
+                <div class="service-card animate-on-scroll" data-delay="0.3s">
+                    <div class="service-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>PPTP/L2TP/SSTP</h3>
+                    <p class="service-desc">Easy to use</p>
+
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> No need additional Software</li>
+                        <li><i class="fas fa-check-circle"></i> 128-bit & 256-bit encryption</li>
+                        <li><i class="fas fa-check-circle"></i> Unlimited Bandwidth</li>
+                    </ul>
+
+                    <div class="server-info">
+                        <i class="fas fa-server"></i>
+                        <span>Total 2 Server</span>
+                        <span class="server-locations">SG, US</span>
+                    </div>
+
+                    <button class="btn-service" data-service="pptp">
+                        Create Account <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- WireGuard VPN -->
+                <div class="service-card animate-on-scroll" data-delay="0.4s">
+                    <div class="service-tag streaming">📺 STREAMING</div>
+                    <div class="service-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <h3>WireGuard VPN</h3>
+                    <p class="service-desc">Best for streaming</p>
+
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Highest encryption</li>
+                        <li><i class="fas fa-check-circle"></i> Unblock netflix, hulu, etc</li>
+                        <li><i class="fas fa-check-circle"></i> Unlimited Bandwidth</li>
+                    </ul>
+
+                    <div class="server-info">
+                        <i class="fas fa-server"></i>
+                        <span>Total 1 Server</span>
+                        <span class="server-locations">SG</span>
+                    </div>
+
+                    <button class="btn-service" data-service="wireguard">
+                        Create Account <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- SSH Tunnel -->
+                <div class="service-card animate-on-scroll" data-delay="0.5s">
+                    <div class="service-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h3>SSH Tunnel</h3>
+                    <p class="service-desc">For advanced users</p>
+
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Dropbear/OpenSSH</li>
+                        <li><i class="fas fa-check-circle"></i> SSL/TLS Tunneling</li>
+                        <li><i class="fas fa-check-circle"></i> Unlimited Bandwidth</li>
+                    </ul>
+
+                    <div class="server-info">
+                        <i class="fas fa-server"></i>
+                        <span>Total 3 Server</span>
+                        <span class="server-locations">SG, JP, US</span>
+                    </div>
+
+                    <button class="btn-service" data-service="ssh">
+                        Create Account <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Server Locations -->
+    <section id="servers" class="servers">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">GLOBAL NETWORK</span>
+                <h2>Our <span class="glow-text">Server</span> Locations</h2>
+                <p class="section-description">18+ high-speed servers across 4 continents</p>
+            </div>
+
+            <div class="server-map">
+                <div class="map-grid">
+                    <div class="server-location-card">
+                        <i class="fas fa-location-dot"></i>
+                        <h4>Singapore</h4>
+                        <p>5 Servers</p>
+                        <span class="ping-badge">12ms</span>
+                    </div>
+                    <div class="server-location-card">
+                        <i class="fas fa-location-dot"></i>
+                        <h4>Tokyo</h4>
+                        <p>4 Servers</p>
+                        <span class="ping-badge">25ms</span>
+                    </div>
+                    <div class="server-location-card">
+                        <i class="fas fa-location-dot"></i>
+                        <h4>Los Angeles</h4>
+                        <p>3 Servers</p>
+                        <span class="ping-badge">45ms</span>
+                    </div>
+                    <div class="server-location-card">
+                        <i class="fas fa-location-dot"></i>
+                        <h4>Frankfurt</h4>
+                        <p>3 Servers</p>
+                        <span class="ping-badge">85ms</span>
+                    </div>
+                    <div class="server-location-card">
+                        <i class="fas fa-location-dot"></i>
+                        <h4>Amsterdam</h4>
+                        <p>2 Servers</p>
+                        <span class="ping-badge">92ms</span>
+                    </div>
+                    <div class="server-location-card">
+                        <i class="fas fa-location-dot"></i>
+                        <h4>Canada</h4>
+                        <p>1 Server</p>
+                        <span class="ping-badge">65ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="server-stats">
+                <div class="stat-box">
+                    <div class="stat-value">99.9%</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">1 Gbps</div>
+                    <div class="stat-label">Bandwidth</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">DDoS</div>
+                    <div class="stat-label">Protected</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">KEY FEATURES</span>
+                <h2>Many features that you can use by using our Server</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Private Accounts</h4>
+                        <p>Create your SSH VPN account with the username and password as desired.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item animate-on-scroll" data-delay="0.1s">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Faster Connection</h4>
+                        <p>Our servers make your internet speed faster with a very small PING so you will be comfortable
+                            surfing the internet.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item animate-on-scroll" data-delay="0.2s">
+                    <div class="feature-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Freedom Access</h4>
+                        <p>Access to all sites on the internet without being blocked by your internet provider, free
+                            access to YouTube, Facebook and more.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item animate-on-scroll" data-delay="0.3s">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Free Server</h4>
+                        <p>You are free to create a Tunneling account at any time on this website for free.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item animate-on-scroll" data-delay="0.4s">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Risk Free</h4>
+                        <p>When you use offices, internet cafes, other public places, your connection will remain secure
+                            by using our servers.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item animate-on-scroll" data-delay="0.5s">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Always Online</h4>
+                        <p>Our servers are online 24 hours and our servers have unlimited bandwidth, making you
+                            comfortable using them every day.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">TESTIMONIALS</span>
+                <h2>What our <span class="glow-text">users</span> say</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p>"Best free VPN service I've ever used. The speed is amazing and no logs policy is real. Been
+                        using for 6 months!"</p>
+                    <div class="user-info">
+                        <div class="avatar">JD</div>
+                        <div>
+                            <h5>John Doe</h5>
+                            <span>V2Ray User</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p>"Finally can watch Netflix US without buffering. WireGuard server works perfectly. Thanks
+                        FreedomNet!"</p>
+                    <div class="user-info">
+                        <div class="avatar">SA</div>
+                        <div>
+                            <h5>Sarah Ahmed</h5>
+                            <span>WireGuard User</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p>"The OpenVPN config is super easy to setup. 256-bit encryption and no bandwidth limit. This is
+                        truly free."</p>
+                    <div class="user-info">
+                        <div class="avatar">MK</div>
+                        <div>
+                            <h5>Mike K.</h5>
+                            <span>OpenVPN User</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">FAQ</span>
+                <h2>Frequently asked <span class="glow-text">questions</span></h2>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Is FreedomNet really free?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, FreedomNet is completely free. We don't charge any fees and never will. We believe
+                            internet access should be free for everyone.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Do you keep logs?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No, we do not keep any logs of your activity. We respect your privacy and ensure your data is
+                            never stored or monitored.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How long does the account last?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Each account is valid for 7 days. You can create a new account anytime, for free, with no
+                            limits.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Which protocol is best for streaming?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>WireGuard is our recommended protocol for streaming. It's optimized for speed and can unblock
+                            Netflix, Hulu, and other streaming services.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Can I use it on multiple devices?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, each account can be used on up to 3 devices simultaneously. Perfect for using on phone,
+                            laptop, and tablet.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Do I need to install any software?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>For most protocols (OpenVPN, V2Ray, WireGuard), you need to install the respective client
+                            app. For PPTP/L2TP, no additional software is needed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box">
+                <div class="cta-content">
+                    <span class="cta-badge">⚡ START NOW</span>
+                    <h2>Start Browsing <span class="gradient-text">Freely</span></h2>
+                    <p>No payment. No logs. Just freedom.</p>
+
+                    <div class="cta-features">
+                        <span><i class="fas fa-check"></i> 18+ Servers</span>
+                        <span><i class="fas fa-check"></i> No Bandwidth Caps</span>
+                        <span><i class="fas fa-check"></i> 24/7 Online</span>
+                    </div>
+
+                    <a href="#" class="btn btn-primary btn-large" id="ctaCreateBtn">
+                        <i class="fas fa-shield-hal"></i> Create Free Account Now
+                    </a>
+
+                    <p class="small-note">No credit card required • Instant activation</p>
+                </div>
+
+                <div class="cta-stats">
+                    <div class="cta-stat-item">
+                        <div class="stat-number">1,234+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="cta-stat-item">
+                        <div class="stat-number">7 Days</div>
+                        <div class="stat-label">Free Trial</div>
+                    </div>
+                    <div class="cta-stat-item">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Bandwidth</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo">
+                        <i class="fas fa-shield-hal"></i>
+                        <span>FreedomNet</span>
+                    </div>
+                    <p>Free tunneling service with no logs policy. We provide high-speed VPN servers across the globe,
+                        completely free and unlimited bandwidth.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">V2Ray Vless</a></li>
+                        <li><a href="#">Trojan VPN</a></li>
+                        <li><a href="#">OpenVPN</a></li>
+                        <li><a href="#">WireGuard</a></li>
+                        <li><a href="#">SSH Tunnel</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Servers</h4>
+                    <ul>
+                        <li><a href="#">Singapore</a></li>
+                        <li><a href="#">Japan</a></li>
+                        <li><a href="#">USA</a></li>
+                        <li><a href="#">Germany</a></li>
+                        <li><a href="#">Netherlands</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Tutorial</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Status</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2026 FreedomNet. No logs. No nonsense.</p>
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">No Logs Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Create Account Modal -->
+    <div class="modal" id="createAccountModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-bolt"></i> Create VPN Account</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="createAccountForm" class="create-account-form">
+                    <div class="form-group">
+                        <label>Select Service</label>
+                        <div class="service-selector">
+                            <div class="service-option active" data-service="v2ray">
+                                <i class="fas fa-bolt"></i>
+                                <span>V2Ray Vless</span>
+                            </div>
+                            <div class="service-option" data-service="trojan">
+                                <i class="fas fa-shield"></i>
+                                <span>Trojan</span>
+                            </div>
+                            <div class="service-option" data-service="openvpn">
+                                <i class="fas fa-network-wired"></i>
+                                <span>OpenVPN</span>
+                            </div>
+                            <div class="service-option" data-service="wireguard">
+                                <i class="fas fa-satellite"></i>
+                                <span>WireGuard</span>
+                            </div>
+                        </div>
+                        <input type="hidden" name="serviceType" id="serviceType" value="v2ray">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Server Location</label>
+                        <select name="serverId" id="serverSelect" class="form-control">
+                            <option value="auto">🌍 Auto Select (Recommended)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Username (Optional)</label>
+                        <input type="text" name="username" class="form-control"
+                            placeholder="Enter username or leave empty for random">
+                    </div>
+
+                    <div class="form-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Account will be active for 7 days. Unlimited bandwidth.</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="submitAccount">
+                        <i class="fas fa-shield-hal"></i> Generate Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <h3>Creating your VPN account...</h3>
+        <p>Generating secure configuration</p>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>VPN Account Created!</h2>
+            <p>Your account is ready to use</p>
+
+            <div class="account-details" id="accountDetails">
+                <!-- Dynamic content from JS -->
+            </div>
+
+            <div class="success-actions">
+                <a href="/dashboard" class="btn btn-primary">
+                    <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                </a>
+                <button class="btn btn-outline" onclick="copyConfig()">
+                    <i class="fas fa-copy"></i> Copy Config
+                </button>
+            </div>
+
+            <button class="close-success">&times;</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/script.js"></script>
+</body>
+
+</html>
